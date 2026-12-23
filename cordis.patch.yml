@@ -1,0 +1,14 @@
+# dsh-agent-files bundle patch.
+#
+# 安装（本地目录）：
+#   Plugins → Add plugin → 选择本目录
+# 或命令行：
+#   dsh plugin --profile <name> add <本目录绝对路径>
+#
+# 命令行安装会读取 package.json 的 dsh.bundle 声明并把这个包追加进 bundle 栈；
+# profile 启动时合并本补丁（一个 insert 行）即可挂载插件。
+#
+# 行名使用裸包名，Node 从 profile 自己的 node_modules 解析（同 dsh-mysql 的约定）。
+- insert:
+    - id: agent-files
+      name: dsh-agent-files

@@ -1,0 +1,1 @@
+![The composer's Agent files button opens a multi-select panel; two ticked files flow into the current session context](preview.svg)

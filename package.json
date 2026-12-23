@@ -1,0 +1,59 @@
+{
+  "name": "dsh-agent-files",
+  "version": "0.2.0",
+  "description": "DeepSeek Harness 插件：在设置页「Agent 文件」标签预配置多份 agent 文件；新增「全局 Agent」，支持直接编写文本或上传纯文本文件，内容对所有会话自动生效，内置「开发完成后编译测试」全局开关（替代 dsh-compile-test-switch，默认关闭）。输入栏「Agent 文件」按钮仍可为当前会话勾选文件。Agent file selector for DeepSeek Harness: pre-configure agent files, author or upload a Global Agent that applies to every session automatically, and toggle the built-in compile/test switch; per-session selection remains available from the composer.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./typert": "./typert.host.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "files": [
+    "index.js",
+    "selection.js",
+    "typert.host.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md"
+  ],
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "agent",
+    "agent-file",
+    "instructions",
+    "session",
+    "tools"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.0.4",
+    "react": "^18.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": { "optional": true },
+    "react": { "optional": true }
+  },
+  "engines": {
+    "dsh": ">=0.2.0-rc.2 <0.3.0",
+    "node": ">=20"
+  }
+}

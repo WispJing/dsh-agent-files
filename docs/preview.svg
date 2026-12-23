@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <!-- 输入栏（composer bar） -->
+  <rect x="24" y="246" width="592" height="38" rx="19" fill="none" stroke="#6B7A90" stroke-opacity="0.45" stroke-width="1.6"/>
+  <!-- 「Agent 文件」按钮（已选 2 份） -->
+  <rect x="40" y="254" width="120" height="22" rx="11" fill="#4C7DF0"/>
+  <rect x="50" y="259" width="10" height="13" rx="2.5" fill="#FFFFFF"/>
+  <rect x="68" y="261" width="26" height="3.6" rx="1.8" fill="#FFFFFF" fill-opacity="0.95"/>
+  <rect x="68" y="268" width="34" height="3.6" rx="1.8" fill="#FFFFFF" fill-opacity="0.7"/>
+  <circle cx="152" cy="256" r="7.5" fill="#1F9D67"/>
+  <path d="M148.6 256.2L151.3 258.8L155.6 254" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 展开的多选面板 -->
+  <rect x="40" y="34" width="360" height="204" rx="14" fill="none" stroke="#6B7A90" stroke-opacity="0.5" stroke-width="1.6"/>
+  <rect x="58" y="52" width="96" height="9" rx="4.5" fill="#6B7A90" fill-opacity="0.7"/>
+  <rect x="58" y="67" width="64" height="6" rx="3" fill="#6B7A90" fill-opacity="0.4"/>
+  <path d="M40 88H400" stroke="#6B7A90" stroke-opacity="0.3" stroke-width="1.4"/>
+
+  <!-- 第 1 行：已勾选 -->
+  <rect x="56" y="100" width="328" height="38" rx="10" fill="#4C7DF0" fill-opacity="0.12" stroke="#4C7DF0" stroke-opacity="0.55" stroke-width="1.4"/>
+  <rect x="70" y="112" width="14" height="14" rx="4" fill="#4C7DF0"/>
+  <path d="M73.4 119.2L76 121.8L80.2 117.2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="111" width="104" height="7" rx="3.5" fill="#3E4A5C" fill-opacity="0.8"/>
+  <rect x="94" y="123" width="150" height="5" rx="2.5" fill="#6B7A90" fill-opacity="0.45"/>
+
+  <!-- 第 2 行：未勾选 -->
+  <rect x="56" y="146" width="328" height="38" rx="10" fill="none" stroke="#6B7A90" stroke-opacity="0.35" stroke-width="1.4"/>
+  <rect x="70" y="158" width="14" height="14" rx="4" fill="none" stroke="#6B7A90" stroke-opacity="0.6" stroke-width="1.6"/>
+  <rect x="94" y="157" width="82" height="7" rx="3.5" fill="#6B7A90" fill-opacity="0.55"/>
+  <rect x="94" y="169" width="128" height="5" rx="2.5" fill="#6B7A90" fill-opacity="0.35"/>
+
+  <!-- 第 3 行：已勾选 -->
+  <rect x="56" y="192" width="328" height="38" rx="10" fill="#4C7DF0" fill-opacity="0.12" stroke="#4C7DF0" stroke-opacity="0.55" stroke-width="1.4"/>
+  <rect x="70" y="204" width="14" height="14" rx="4" fill="#4C7DF0"/>
+  <path d="M73.4 211.2L76 213.8L80.2 209.2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="94" y="203" width="120" height="7" rx="3.5" fill="#3E4A5C" fill-opacity="0.8"/>
+  <rect x="94" y="215" width="96" height="5" rx="2.5" fill="#6B7A90" fill-opacity="0.45"/>
+
+  <!-- 选择结果流向当前会话上下文 -->
+  <path d="M412 136H446" fill="none" stroke="#4C7DF0" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="5 6"/>
+  <path d="M440 128L450 136L440 144" fill="none" stroke="#4C7DF0" stroke-opacity="0.85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 被选中的 agent 文件 -->
+  <rect x="462" y="58" width="126" height="158" rx="8" fill="none" stroke="#6B7A90" stroke-opacity="0.5" stroke-width="1.8"/>
+  <path d="M546 58V90H578" fill="none" stroke="#6B7A90" stroke-opacity="0.5" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="478" y="78" width="66" height="6" rx="3" fill="#6B7A90" fill-opacity="0.55"/>
+  <rect x="478" y="96" width="86" height="5" rx="2.5" fill="#6B7A90" fill-opacity="0.35"/>
+  <rect x="478" y="110" width="74" height="5" rx="2.5" fill="#6B7A90" fill-opacity="0.35"/>
+  <rect x="478" y="124" width="82" height="5" rx="2.5" fill="#6B7A90" fill-opacity="0.35"/>
+  <rect x="478" y="138" width="52" height="5" rx="2.5" fill="#6B7A90" fill-opacity="0.35"/>
+  <circle cx="566" cy="196" r="17" fill="#1F9D67"/>
+  <path d="M558.5 196.4L564 201.8L573.5 192" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

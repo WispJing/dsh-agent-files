@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Agent files",
+    "description": "In a dedicated Settings tab (Settings → Agent files), pre-configure agent files and a Global Agent that applies to every session automatically. Global Agent content can be authored directly or uploaded as plain-text files (both can be active together) and is injected into every session without ticking anything in the composer. The composer's Agent files button still ticks one or more configured files for the current session only. The tab also includes a built-in Compile and test after development global switch (replacing the separate dsh-compile-test-switch plugin, off by default). Selected or global file text is placed in the runtime context (global content takes priority in the injection budget), so the model needs no tool call. The plugin only reads configured files; nothing is uploaded to the network, and uploaded text copies are stored in agents.json. Injection is capped at 60k characters per file and 160k per request; global authored text is capped at 60k characters, with up to 20 uploaded files and 160k characters of global content in total. A configured file is re-read when its modification time or size changes. Session selections live in memory and must be re-picked in another session or after a restart; global content and the built-in switch persist. Turning the plugin off removes the Settings tab and the composer button and injects nothing.",
+    "detail": "docs/DETAIL.md"
+  }
+}
