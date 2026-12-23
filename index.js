@@ -910,12 +910,16 @@ export function apply(ctx) {
 
   // Typert 服务提供（网关经 ./typert 清单暴露给客户端）
   try {
-    Object.defineProperty(service, 'typertRemote', {
-      configurable: false,
-      enumerable: false,
-      writable: false,
-      value: { service, serviceKey: 'agentFiles', namespace: 'agentFiles' },
-    })
+    // service 是模块级单例；DSH 重新加载/重装插件时会在同一模块实例上再次 apply，
+    // 已定义过的不可配置属性不能重复定义，否则整个 provide 会失败。
+    if (!Object.hasOwn(service, 'typertRemote')) {
+      Object.defineProperty(service, 'typertRemote', {
+        configurable: false,
+        enumerable: false,
+        writable: false,
+        value: { service, serviceKey: 'agentFiles', namespace: 'agentFiles' },
+      })
+    }
     ctx.provide('agentFiles', service)
     bootLog('service agentFiles provided (' + Object.keys(service).length + ' methods: ' + Object.keys(service).join(',') + ')')
   } catch (err) {
