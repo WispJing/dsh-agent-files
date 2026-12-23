@@ -30,7 +30,8 @@
     "docs",
     "icon.svg",
     "README.md",
-    "README.zh-CN.md"
+    "README.en.md",
+    "LICENSE"
   ],
   "keywords": [
     "deepseek",
@@ -43,7 +44,7 @@
     "session",
     "tools"
   ],
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "peerDependencies": {
     "@deepseek-ai/cordis": ">=4.0.4 <4.3.0",
     "react": "^18.2.0"

@@ -1,120 +1,98 @@
-# dsh-agent-files
+# dsh-agent-files（Agent 文件）
 
-In its own **Settings → Agent files** tab, this plugin does two things:
+**简体中文** · [English](README.en.md)
 
-- configure a **Global Agent** that applies to every session automatically (author text or upload files), and toggle the built-in **compile & test switch**;
-- pre-configure reusable agent files that you tick for the **current session** from the composer's Agent files button.
+在设置页独立的「Agent 文件」标签里做两件事：
 
-DeepSeek Harness 插件：在设置页为每个会话自动配置「全局 Agent」，并继续支持输入栏的会话级 agent 文件选择。
+- 配置对所有会话自动生效的**全局 Agent**（直接编写或上传文件），并切换内置的**编译测试开关**；
+- 预配置多份 agent 文件，之后在输入栏「Agent 文件」按钮里为**当前会话**勾选。
 
-## What it does
+## 功能
 
-### Global Agent (applies to every session)
+### 全局 Agent（每个会话自动生效）
 
-The Global Agent card at the top of the Settings tab supports two forms that can be active together. Changes apply to every
-session immediately and survive a restart:
+设置页顶部的「全局 Agent」卡片支持两种形式，可同时使用，保存后对所有会话立即生效，重启后仍保留：
 
-- **Write**: author instructions directly in the text area (role, general rules, checklists, …). Saving puts the text into every
-  session's runtime context; save an empty text to clear it.
-- **Upload files**: pick one or more plain-text files (`.md`, `.txt`, `.json`, …). Their text is copied into the plugin's
-  `agents.json`, so moving or deleting the originals later does not break anything; nothing is sent over the network. Files can be
-  previewed and removed individually.
-- **Compile and test after development (built-in switch)**: replaces the separate `dsh-compile-test-switch` plugin and is off
-  by default. While off, every session's system prompt carries the "skip builds/tests after development" policy (with an explicit
-  user request still winning); on restores normal verification. Toggling applies immediately without a restart. If you previously
-  enabled the standalone plugin, disable it to avoid two entry points and a duplicate policy section.
+- **编写**：直接在文本框中编写指令（角色设定、通用规范、检查清单等）。保存后内容进入每个会话的运行时上下文；留空并保存可清除。
+- **上传文件**：从本机选择一个或多个纯文本文件（如 `.md`、`.txt`、`.json`）。文件文本会复制保存到插件配置目录的 `agents.json`，因此原文件之后移动或删除不影响使用；插件不会把内容发送到网络。可预览、逐个删除。
+- **开发完成后编译测试（内置开关）**：替代独立的 `dsh-compile-test-switch` 插件，默认关闭。关闭时每个会话的系统提示词都带有「开发完成后不编译测试」策略；开启则恢复正常验证行为。切换立即生效，无需重启。若之前启用了独立插件，请停用它，避免两个入口和重复的策略段。
 
-The composer's Agent files panel footer shows the current global state (authored characters, uploaded file count, whether
-compile/test is off).
+输入栏「Agent 文件」面板底部会显示当前全局 Agent 的生效状态（编写字符数、上传文件数、编译测试是否关闭）。
 
-### Per-session agent files
+### 会话级 Agent 文件
 
-- **Settings → Agent files**: add, edit, preview and delete agent files. Each entry has a display name, a file and an optional
-  note. A live status line shows whether the file is readable, its size and modification time.
-- **Choosing a file without typing paths**: **Choose file…** opens an in-app file list (starting at the last used folder, else
-  your home directory) — click folders to go deeper, click a file name to select it. **Choose another folder…** jumps elsewhere
-  with the system folder chooser. The path field still accepts a pasted absolute path.
-- **Composer → Agent files button**: opens a multi-select panel listing the configured entries. Ticking an entry applies to the
-  current session immediately; the button shows the single selected name or `N files`, and shows a **Global** badge when global
-  content is active.
-- **Session-only**: the selection lives in host memory keyed by session id, is dropped when the session is disposed, and is never
-  written to a session log or to another session. A new session, a resumed session after a restart, or another window starts
-  with nothing selected.
-- **Injection**: every prompt assembly carries the full text of the Global Agent content and the files selected for that session
-  in the runtime context (the tail block of the conversation), wrapped in clear begin/end markers that state whether each block
-  is global or session-only. Global content comes first and takes priority in the injection budget. The model needs no tool call
-  to read them, and switching files does not invalidate the system-prompt prefix cache.
+- **设置 → Agent 文件**：添加、编辑、预览、删除 agent 文件。每条包含显示名称、文件、可选说明；卡片上实时显示文件是否可读、大小与修改时间。
+- **不用手打路径**：点「选择文件…」在应用内直接列出文件（从上次使用的文件夹或用户主目录开始）——点文件夹可继续进入，点文件名即选中。列表里的「选择其它文件夹…」可调用系统文件夹窗口跳到别的目录。路径输入框仍保留，可粘贴绝对路径。
+- **输入栏「Agent 文件」按钮**：展开多选面板，勾选立刻对当前会话生效；按钮显示单个文件名或「N 个文件」，存在全局内容时还会标注「全局」。
+- **只对当前会话生效**：会话选择只保存在 Host 内存中、按会话 id 记忆，会话销毁即清理，不写入会话日志，也不影响其它会话。新会话、重启后恢复的会话、另一个窗口都从未选择状态开始。
+- **注入方式**：该会话每次装配提示词时，把全局 Agent 内容与当前会话选中文件的完整文本放进运行时上下文（对话尾部区块），
+  用明确的开始/结束标记包裹，并标注「所有会话自动生效」或「仅当前会话」。模型无需调用任何工具即可看到内容，切换文件也不会让系统提示词前缀缓存失效。全局内容排在前面，优先占用注入额度。
 
-## Install
+## 安装
 
-From a checkout of this directory:
+在本目录下任选一种：
 
-1. **Plugins → Add plugin** and pick this directory, or
-2. `dsh plugin --profile <name> add <absolute path to this directory>`
+1. **Plugins → Add plugin**，选择本目录；或
+2. `dsh plugin --profile <name> add <本目录绝对路径>`
 
-The profile mounts the row from `cordis.patch.yml` (`id: agent-files`, `name: dsh-agent-files`) and the browser half loads from
-the `./client` export. Restart DSH once after installing if the rows are not picked up automatically.
+profile 会按 `cordis.patch.yml`（`id: agent-files`、`name: dsh-agent-files`）挂载宿主行，浏览器端由
+`./client` 导出加载。安装后如未自动加载，重启一次 DSH。
 
-If you previously enabled the standalone `dsh-compile-test-switch`, disable it now; the same switch is built into this plugin.
+如果此前启用了独立的 `dsh-compile-test-switch`，现在可以在插件页停用它；本插件已经内置同一个开关。
 
-## Configuration
+## 配置
 
-Everything is stored in `$DSH_HOME/storages/dsh-agent-files/agents.json` (normally `~/.dsh/storages/dsh-agent-files/`). The Host
-plugin is the only writer; the Settings tab edits that file through the plugin's RPC service.
+所有数据保存在 `$DSH_HOME/storages/dsh-agent-files/agents.json`（通常为 `~/.dsh/storages/dsh-agent-files/`）。
+Host 插件是唯一写入方，设置页通过插件的 RPC 服务编辑该文件。
 
-The file holds the per-session entries plus a `global` object:
+`agents.json` 大致结构：
 
 ```json
 {
   "entries": [
-    { "id": "f-…", "name": "Code review rules", "filePath": "D:\\notes\\rules.md", "description": "" }
+    { "id": "f-…", "name": "代码审查规则", "filePath": "D:\\notes\\rules.md", "description": "" }
   ],
   "global": {
-    "text": "Authored global Agent text",
+    "text": "在这里直接编写全局 Agent 内容",
     "files": [
-      { "id": "g-…", "name": "global.md", "content": "Text copy of an uploaded file", "uploadedAt": 1730000000000 }
+      { "id": "g-…", "name": "global.md", "content": "上传文件的文本副本", "uploadedAt": 1730000000000 }
     ],
     "compileTestAfterDev": false
   }
 }
 ```
 
-An entry needs:
+会话级条目字段：
 
-| Field | Notes |
+| 字段 | 说明 |
 | --- | --- |
-| Display name | Shown in the picker. Defaults to the file name when left empty. |
-| File | Chosen with **Choose file…** (in-app file list, folders navigable). A pasted absolute path also works: `D:\notes\agent.md`, `/home/me/agent.md`, or `~/agent.md` (`~` is expanded). Relative paths are rejected. |
-| Note | Optional one-line description shown under the name. |
+| 显示名称 | 在面板里显示的名字。留空时用文件名。 |
+| 文件 | 用「选择文件…」（应用内文件列表，可逐层进入文件夹）选；也可粘贴绝对路径：`D:\notes\agent.md`、`/home/me/agent.md` 或 `~/agent.md`（`~` 会展开）。相对路径被拒绝。 |
+| 说明 | 可选的一句话描述，显示在名称下方。 |
 
-Duplicate paths are rejected so one file maps to one entry. DSH's native file chooser only returns directories, so the plugin
-lists the directory's subfolders and files and you click the file you want; **Choose another folder…** inside the list opens that
-native chooser to jump to another directory.
+同一路径重复添加会被拒绝，保证一份文件只有一条配置。DSH 的原生选择器只能返回文件夹，因此插件会列出该目录下的
+子文件夹与文件，由你点选文件；列表中的「选择其它文件夹…」会调用该原生选择器跳到别的目录。
 
-## Limits
+## 限制
 
-- Session files: **60,000 characters** per file and **160,000 characters** per request; truncation is annotated inside the
-  injected block.
-- Global authored text is capped at **60,000 characters**; up to **20** uploaded files, each at most **60,000 characters**, with
-  at most **160,000 characters** of global content in total.
-- Global content takes priority in the **160,000-character** per-request injection budget; session files use what remains.
-- Session file text is cached and re-read when the file's modification time or size changes. Global content is stored in
-  `agents.json` and applies immediately after an edit.
-- The plugin only reads configured files and never edits, moves or uploads them; uploading copies text into local configuration.
-- Unreadable or missing session files are reported to the model as `[读取失败: …]` instead of failing the request, and are flagged
-  in the picker.
-- Session selections live in memory; global content and the compile/test switch persist.
+- 会话文件：单文件注入上限 **60000 字符**，单次请求合计 **160000 字符**；截断会在注入区块内注明。
+- 全局编写内容上限 **60000 字符**；全局上传文件最多 **20 个**、单个文件最多 **60000 字符**，全局内容合计最多 **160000 字符**。
+- 全局内容优先占用单次请求的 **160000 字符**注入额度，当前会话选中的文件使用剩余额度；超出会注明截断。
+- 会话文件内容按修改时间与大小缓存，文件被改动后下一次请求自动读到新内容；全局内容随 `agents.json` 保存，修改后立即生效。
+- 插件只读取配置的文件，不会修改、移动或上传它们；上传操作只是把文本复制到本地配置。
+- 选中的会话文件不可读或不存在时，会以 `[读取失败：…]` 告知模型，不会让请求失败，并在面板中标记。
+- 会话文件选择只保存在内存中；全局 Agent 内容与编译测试开关持久化保存。
 
-## Files
+## 目录结构
 
-| File | Purpose |
+| 文件 | 作用 |
 | --- | --- |
-| `index.js` | Host plugin: storage, global Agent text/files/switch, per-session selection, `systemPrompt.context` injection, `agentFiles` service |
-| `selection.js` | Pure session-selection helpers |
-| `typert.host.js` | Typert manifest exposing the `agentFiles` methods to the browser |
-| `client.js` | Browser half: composer picker + Settings tab (global Agent authoring/upload and switch) |
-| `cordis.patch.yml` | Bundle patch inserting the Host row |
+| `index.js` | 宿主插件：配置存储、全局 Agent 读写/上传、内置编译测试策略段、会话级选择、`systemPrompt.context` 注入、`agentFiles` 服务 |
+| `selection.js` | 会话选择的纯函数 |
+| `typert.host.js` | Typert 清单，把 `agentFiles` 方法暴露给浏览器 |
+| `client.js` | 浏览器端：输入栏选择器 + 设置标签页（含全局 Agent 编写/上传与开关） |
+| `cordis.patch.yml` | 安装宿主行的 bundle 补丁 |
 
-## License
+## 许可证
 
-MIT
+本项目采用 GNU Affero 通用公共许可证第 3 版（AGPL-3.0-only）。完整条款见 [LICENSE](LICENSE)。
