@@ -864,7 +864,7 @@ window.__ModuleLoader__.load({
       if (remote === undefined || typeof remote.$mount !== 'function') return
       const unmount = await remote.$mount(CONTRIBUTION)
       ctx.effect(() => () => { unmount() }, 'dsh-agent-files: remote contribution')
-      const api = ctx.get('remote.agentFiles')
+      const api = ctx.get('remote:agentFiles')
       if (api === undefined) return
 
       // 文案：成功注册后槽位会注入 props.t；失败也不影响渲染（组件回退内置字典）。
@@ -2128,6 +2128,7 @@ window.__ModuleLoader__.load({
       ))
     }
 
-    return { inject: ['remote', 'timer'], apply }
+    // DSH 0.4 起 timer 服务键迁移为 std:timer；ctx.timeout 等 helper 仍需声明注入该服务。
+    return { inject: ['remote', 'std:timer'], apply }
   },
 })
